@@ -1,0 +1,121 @@
+
+------------------------------------------------------Result-1------------------------------------------------------------------
+
+(.venv) PS C:\Users\Dell\Desktop\sriram\ai-evaluation-platform> python -m pytest tests\test_rag.py -v -s                                                                                        
+===================================== test session starts =====================================
+platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Dell\Desktop\sriram\ai-evaluation-platform\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Dell\Desktop\sriram\ai-evaluation-platform
+plugins: anyio-4.16.0
+collected 1 item                                                                               
+
+Loading weights: 100%|██████████████████████████████████████| 103/103 [00:00<00:00, 709.63it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+RAG QUESTION:
+Where was Terastar located
+
+GENERATED ANSWER:
+Terastar Networks is located in Hyderabad, where its headquarters is based [Source 1].
+
+RETRIEVED SOURCES:
+{'source': 'demo_company.txt', 'chunk_id': '2262f5b5-cf04-484a-bd07-afdfc95507e1_0', 'chunk_index': 0, 'similarity': 0.6118}
+{'source': 'sample.txt', 'chunk_id': '20195984-98d6-41f8-ba6e-cd28f628802c_0', 'chunk_index': 0, 'similarity': -0.0549}
+{'source': 'sample.txt', 'chunk_id': 'b6ddfab3-2d5d-4301-a492-9eb6d89e4f8b_0', 'chunk_index': 0, 'similarity': -0.0549}
+{'source': 'sample.txt', 'chunk_id': 'd9b5e858-0d22-4748-b83e-13d7001bde97_0', 'chunk_index': 0, 'similarity': -0.0549}
+
+RUNNING RAG EVALUATION
+
+CUSTOM METRICS
+answer_context_overlap: 0.5556
+retrieved_chunk_utilization: 0.25
+retrieval_redundancy: 0.5139
+
+SEMANTIC METRICS
+faithfulness: 1.0
+Reason: The claim in the answer that Terastar Networks is located in Hyderabad is completely supported by the retrieved context.
+answer_relevance: 1.0
+Reason: The answer directly and concisely answers the user's question regarding the location of Terastar.
+context_relevance: 0.5
+Reason: The context contains the information needed to answer the question, but it also includes significant irrelevant information such as revenue data, employee counts, services, and repeated boilerplate noise.
+
+RESPONSE TIME:
+6.665
+
+OVERALL SCORE:
+0.8333
+
+RAG AND EVALUATION TESTS PASSED
+
+LANGFUSE EVENTS FLUSHED
+PASSED
+
+====================================== warnings summary =======================================
+.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128
+  C:\Users\Dell\Desktop\sriram\ai-evaluation-platform\.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(f):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== 1 passed, 1 warning in 66.90s (0:01:06) ===========================
+
+
+
+
+------------------------------------------------------Result-2------------------------------------------------------------------
+
+
+(.venv) PS C:\Users\Dell\Desktop\sriram\ai-evaluation-platform> python -m pytest tests\test_rag.py -v -s                                                                                        
+===================================== test session starts =====================================
+platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Dell\Desktop\sriram\ai-evaluation-platform\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Dell\Desktop\sriram\ai-evaluation-platform
+plugins: anyio-4.16.0
+collected 1 item                                                                               
+
+Loading weights: 100%|█████████████████████████████████████| 103/103 [00:00<00:00, 3019.47it/s]
+
+RAG QUESTION:
+Who is the CEO of Terastar
+
+GENERATED ANSWER:
+The uploaded documents do not provide enough information to answer who the CEO of Terastar is.
+
+RETRIEVED SOURCES:
+{'source': 'demo_company.txt', 'chunk_id': '2262f5b5-cf04-484a-bd07-afdfc95507e1_0', 'chunk_index': 0, 'similarity': 0.7117}
+{'source': 'sample.txt', 'chunk_id': 'a0fbdc14-6ac4-43cf-b3c5-676e62195b98_5', 'chunk_index': 5, 'similarity': 0.0325}
+{'source': 'sample.txt', 'chunk_id': '76b94f91-43f7-4649-b50d-8a4837302630_5', 'chunk_index': 5, 'similarity': 0.0325}
+{'source': 'sample.txt', 'chunk_id': '142c88d5-56b8-4c34-926d-0453f448f6be_5', 'chunk_index': 5, 'similarity': 0.0325}
+
+RUNNING RAG EVALUATION
+
+CUSTOM METRICS
+answer_context_overlap: 0.0909
+retrieved_chunk_utilization: 0.0
+retrieval_redundancy: 0.5111
+
+SEMANTIC METRICS
+faithfulness: 1.0
+Reason: The answer correctly states that the retrieved context does not contain information about the CEO of Terastar, making it fully faithful to the context without hallucinating any facts.
+answer_relevance: 1.0
+Reason: The answer directly addresses the user's question by accurately informing them that the required information cannot be answered from the provided context.
+context_relevance: 0.0
+Reason: The retrieved context completely lacks information about who the CEO of Terastar is, and a large portion of it consists of repetitive, irrelevant filler text.
+
+RESPONSE TIME:
+30.123
+
+OVERALL SCORE:
+0.6667
+
+RAG AND EVALUATION TESTS PASSED
+
+LANGFUSE EVENTS FLUSHED
+PASSED
+
+====================================== warnings summary =======================================
+.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128
+  C:\Users\Dell\Desktop\sriram\ai-evaluation-platform\.venv\Lib\site-packages\chromadb\telemetry\opentelemetry\__init__.py:128: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(f):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== 1 passed, 1 warning in 71.38s (0:01:11) ===========================
