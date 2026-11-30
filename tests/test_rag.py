@@ -5,7 +5,7 @@ from langfuse import get_client
 
 def test_rag():
 
-    question = "When was Terastar found"
+    question = "Who is the CEO of Terastar"
 
     result = answer_question(question)
 
